@@ -33,10 +33,10 @@ public class Main {
         if (command.startsWith("type")) {
             if (command.substring(5).startsWith("/")) {
                 System.out.println(searchForExecutables(command.substring(5)));
-            } else if (builtIns.contains(command.substring(5)) && builtIns.contains(command.substring(5))) {
+            } else if (builtIns.contains(command.substring(5))) {
                 return command.substring(5) + " is a shell builtin";
             }
-            else if (builtIns.contains(command.substring(5))){
+            else if (!builtIns.contains(command.substring(5))){
                 searchForExecutables(command.substring(5));
             }
             else {
@@ -47,17 +47,17 @@ public class Main {
         return command + ": not found";
     }
 
-    private static String searchForExecutables(String filePath) {
-        String pathList = System.getenv(filePath);
+    private static String searchForExecutables(String command) {
+        String pathList = System.getenv("PATH");
 
         String[] directories = pathList.split(File.pathSeparator);
         for (String dirPath : directories) {
-            File file = new File(dirPath);
+            File file = new File(dirPath, command);
             if (file.exists() && file.canExecute()){
-                return filePath + " is " + file.getAbsolutePath();
+                return command + " is " + file.getAbsolutePath();
             }
         }
 
-        return filePath + " not found";
+        return command + " not found";
     }
 }
