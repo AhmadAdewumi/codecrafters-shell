@@ -37,7 +37,7 @@ public class Main {
                 return command.substring(5) + " is a shell builtin";
             }
             else if (!builtIns.contains(command.substring(5))){
-                searchForExecutables(command.substring(5));
+                return searchForExecutables(command.substring(5));
             }
             else {
                 return command.substring(5) + ": not found";
@@ -58,6 +58,6 @@ public class Main {
             }
         }
 
-        return command + " not found";
+        return command + ": not found";
     }
 }
